@@ -1,0 +1,23 @@
+libms110/build/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Third-party off-air corpus — NOT redistributed. These were recorded by other
+# people and published on sigidwiki under that site's terms; this project is
+# MIT and has no right to relicense them. recordings/README.md documents what
+# they are and where they came from, which is what makes the rung-4 results
+# reproducible without shipping the media itself.
+recordings/*.mp3
+recordings/*.wav
+recordings/wav/
+
+# Own off-air captures — kept for reference, not redistributed. Large binary
+# IQ, and the same reasoning as recordings/: the repo carries the analysis,
+# not the media. captures/README.md documents what each file is.
+captures/*.wav
+
+
+# Private working files.
+/*.local.md
