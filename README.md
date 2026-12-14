@@ -147,6 +147,9 @@ there is one spectrum, not seven:
 
 ![Transmit spectrum against a 2.8 kHz SSB passband](docs/occupied_bandwidth.png)
 
+The grey band is a 2.8 kHz passband centred on the 1800 Hz carrier. The
+narrow filter reaches −26 dB right at its edges.
+
 | measure | default filter | narrow filter |
 |---|---|---|
 | **99% of power (occupied bandwidth)** | **2.64 kHz** (462 – 3104 Hz) | **2.51 kHz** (545 – 3055 Hz) |
@@ -174,9 +177,6 @@ table were re-run through it (4800 down to 600 bps, 300 000 bits each) and
 matched the default to within noise: 10 errors against 13 on the uncoded
 fixed row, 93 against 94 on the uncoded fading row, zero everywhere else.
 The three slowest rows (300, 150 and 75 bps) were not re-run with it.
-
-The small spike at 0 Hz in the plot is a DC offset in the test file's
-writer, not part of the signal.
 
 **Does it survive a 2.8 kHz filter?** Each burst was passed twice through a
 steep filter (once for the transmitting radio, once for the receiving one)
