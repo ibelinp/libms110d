@@ -3,6 +3,10 @@
 **A MIL-STD-188-110D serial-tone HF modem in plain C99. Transmit and receive,
 75 to 4800 bps, no dependencies, MIT.**
 
+The standard is a public document: MIL-STD-188-110D is Distribution A —
+approved for public release, distribution unlimited. This is a modem for that
+waveform and nothing else: audio in, bytes out, and bytes in, audio out.
+
 This is the single-tone PSK waveform you hear all over HF as a steady
 2.4 kHz-wide hiss: 8-PSK at 2400 baud on an 1800 Hz audio carrier, built to
 get data through an ionosphere that fades, smears and drifts. Until now the
@@ -311,11 +315,9 @@ will see it and decline to sync.
 
 ## What it does not do
 
-The waveform this implements is specified in a public document:
-MIL-STD-188-110D is released under Distribution A — approved for public
-release, distribution unlimited. What is here is a modem for that waveform
-and nothing else: audio in, bytes out, and bytes in, audio out. That is the
-whole program.
+As above: a modem for a waveform specified in a public document, and nothing
+more. Spelled out, because it is the first thing anyone reasonably asks about
+a decoder for a defence standard.
 
 - **No decryption, and no key handling of any kind.** Where this waveform
   carries traffic that matters, that traffic is encrypted *above* the modem,
