@@ -1,6 +1,6 @@
-# libms110
+# libms110d
 
-**A MIL-STD-188-110 serial-tone HF modem in plain C99. Transmit and receive,
+**A MIL-STD-188-110D serial-tone HF modem in plain C99. Transmit and receive,
 75 to 4800 bps, no dependencies, MIT.**
 
 This is the single-tone PSK waveform you hear all over HF as a steady
