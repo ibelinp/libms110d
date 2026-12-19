@@ -1,0 +1,35 @@
+name: build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S libms110 -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      # 18 tests, about 20 s. Includes the differential tests that check the
+      # transmitter against a reference symbol stream for every rate.
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      # A short run of the performance gate: same code path as the published
+      # 300 000-bit table, just too few bits to resolve 1e-5 (so the slow rows
+      # report THIN rather than PASS). This only has to not crash or lose sync.
+      - name: Performance gate (short)
+        run: ./build/ms110xvi --bits 6000 --rate 4800
