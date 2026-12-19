@@ -13,6 +13,15 @@ against the standard's own performance table rather than against itself.
 Feed it SSB audio or complex baseband. It finds the burst, reads the mode out
 of the preamble, and hands back bytes.
 
+![A 110 burst: spectrogram, the transmitted constellation, and the same symbols after fading](docs/ms110_signal.png)
+
+*Left: one burst — 2400 baud 8-PSK on an 1800 Hz carrier, which is all a
+waterfall ever shows you, at any of the seven rates. Middle: the eight
+transmitted phases. Right: the same symbols arriving over two paths 2 ms
+apart, fading at 1 Hz, at 18 dB SNR — a simulated channel, and roughly what
+the receiver is handed before it does anything. Turning the right-hand cloud
+back into the middle picture is the whole job.*
+
 ```
 $ ms110file capture.wav
    0.06 s   600 bps long   D1/D2 4/6    +4.9 Hz  USB
