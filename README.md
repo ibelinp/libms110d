@@ -41,7 +41,8 @@ $ ms110file capture.wav
 - **A transmitter and a receiver.** The transmitter reproduces an independent
   reference implementation's symbol stream exactly at every setting.
 - **Two transmit filters.** The default, and a narrow one that is 2.77 kHz
-  wide at −26 dB for when the signal must fit 2.8 kHz by itself.
+  wide at −26 dB for when the signal must fit 2.8 kHz by itself — which is
+  what US amateur HF requires, so [turn it on there](#how-wide-is-it).
 - **Real audio or IQ**, upper or lower sideband, any sample rate. The
   receiver searches ±250 Hz for the carrier by itself.
 - **A receiver built for bad channels**: soft-decision Viterbi, an equalizer
@@ -185,6 +186,18 @@ default is a root-raised-cosine with roll-off 0.25. The narrow option
 inside 2.8 kHz at −26 dB on its own, without leaning on the radio's filter,
 and its skirts fall away cleanly instead of trailing out for kilohertz. It
 is a transmit-only setting; any receiver of this waveform decodes either.
+
+**Transmitting on amateur HF: turn the narrow filter on.** Since 8 January
+2024 the FCC has limited amateur data emissions on the HF bands to 2.8 kHz
+of authorized bandwidth (47 CFR 97.307), and 47 CFR 97.3(a)(8) defines
+bandwidth as the width outside which the signal is attenuated at least
+26 dB. That is the −26 dB row of the table above, where the **default filter
+measures 2.99 kHz and does not fit, while the narrow filter measures
+2.77 kHz and does**. So `ms110_tx_cfg_narrow()` is not a nicety for US
+amateur use — it is the difference between fitting the limit and not. These
+are this project's own measurements of its own transmitter, not a legal
+opinion or a type acceptance; other countries set other limits, and what you
+put on the air is your responsibility.
 
 What the narrow filter costs, measured: 0.7 dB more peak-to-average power,
 2 ms more latency, and nothing in error rate. Eight rows of the performance
