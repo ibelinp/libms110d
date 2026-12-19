@@ -1,11 +1,16 @@
 # libms110d
 
-**A MIL-STD-188-110D serial-tone HF modem in plain C99. Transmit and receive,
-75 to 4800 bps, no dependencies, MIT.**
+**A MIL-STD-188-110D serial-tone HF modem in plain C99 — built with amateur
+HF in mind, and not limited to it. Transmit and receive, 75 to 4800 bps, no
+dependencies, MIT.**
 
 The standard is a public document: MIL-STD-188-110D is Distribution A —
 approved for public release, distribution unlimited. This is a modem for that
 waveform and nothing else: audio in, bytes out, and bytes in, audio out.
+Nothing in it is amateur-specific — it is the standard waveform, so it works
+wherever that waveform is used — but if you are going to *transmit* on the
+amateur bands, read [Amateur bands and the FCC bandwidth
+limit](#amateur-bands-and-the-fcc-bandwidth-limit) first.
 
 This is the single-tone PSK waveform you hear all over HF as a steady
 2.4 kHz-wide hiss: 8-PSK at 2400 baud on an 1800 Hz audio carrier, built to
@@ -42,7 +47,8 @@ $ ms110file capture.wav
   reference implementation's symbol stream exactly at every setting.
 - **Two transmit filters.** The default, and a narrow one that is 2.77 kHz
   wide at −26 dB for when the signal must fit 2.8 kHz by itself — which is
-  what US amateur HF requires, so [turn it on there](#how-wide-is-it).
+  what US amateur HF requires, so [turn it on
+  there](#amateur-bands-and-the-fcc-bandwidth-limit).
 - **Real audio or IQ**, upper or lower sideband, any sample rate. The
   receiver searches ±250 Hz for the carrier by itself.
 - **A receiver built for bad channels**: soft-decision Viterbi, an equalizer
@@ -187,18 +193,6 @@ inside 2.8 kHz at −26 dB on its own, without leaning on the radio's filter,
 and its skirts fall away cleanly instead of trailing out for kilohertz. It
 is a transmit-only setting; any receiver of this waveform decodes either.
 
-**Transmitting on amateur HF: turn the narrow filter on.** Since 8 January
-2024 the FCC has limited amateur data emissions on the HF bands to 2.8 kHz
-of authorized bandwidth (47 CFR 97.307), and 47 CFR 97.3(a)(8) defines
-bandwidth as the width outside which the signal is attenuated at least
-26 dB. That is the −26 dB row of the table above, where the **default filter
-measures 2.99 kHz and does not fit, while the narrow filter measures
-2.77 kHz and does**. So `ms110_tx_cfg_narrow()` is not a nicety for US
-amateur use — it is the difference between fitting the limit and not. These
-are this project's own measurements of its own transmitter, not a legal
-opinion or a type acceptance; other countries set other limits, and what you
-put on the air is your responsibility.
-
 What the narrow filter costs, measured: 0.7 dB more peak-to-average power,
 2 ms more latency, and nothing in error rate. Eight rows of the performance
 table were re-run through it (4800 down to 600 bps, 300 000 bits each) and
@@ -235,6 +229,36 @@ error rate from 4.6% to 7.8% even at 300–3100 Hz, and the payload still
 decoded in every noise-only trial. Real crystal filters sit somewhere
 between; that is a number for two radios on the air, not for a simulation.
 
+
+## Amateur bands and the FCC bandwidth limit
+
+**Turn the narrow filter on before you transmit.**
+
+Since 8 January 2024 the FCC has limited amateur data emissions on the HF
+bands to 2.8 kHz of authorized bandwidth (47 CFR 97.307). 47 CFR 97.3(a)(8)
+defines that bandwidth as the width outside which the signal is attenuated at
+least 26 dB below the mean power within the band — so the **−26 dB** figure is
+the one that counts here, not the 99% occupied bandwidth.
+
+Measured on this library's own transmitter:
+
+| transmit filter | −26 dB width | against a 2.8 kHz limit |
+|---|---|---|
+| default (root-raised-cosine, roll-off 0.25) | 2.99 kHz | **does not fit** |
+| `ms110_tx_cfg_narrow()` | **2.77 kHz** | fits |
+
+So the narrow filter is not a nicety for US amateur use — it is the
+difference between fitting the limit and not. It costs 0.7 dB of
+peak-to-average power and 2 ms of latency, and nothing measurable in error
+rate (eight rows of the performance table were re-run through it). It is a
+transmit-only setting: any receiver of this waveform decodes either, so none
+of this affects receiving.
+
+Two things this is not. It is **not a legal opinion and not a type
+acceptance** — these are this project's measurements of its own transmitter,
+and you should satisfy yourself independently before keying a transmitter.
+And it is **US-specific**: other administrations set other limits. What you
+put on the air is your responsibility.
 
 ## How the receiver gets there
 
