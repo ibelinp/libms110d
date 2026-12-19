@@ -307,13 +307,28 @@ about: it is also a single tone at 1800 Hz and 2400 baud, so it looks
 identical on a waterfall, but shares nothing above the carrier. This library
 will see it and decline to sync.
 
-There is also no encryption and no link layer. The modem is a bit pipe: it
-has no packets, addresses, checksums or retries. Those belong to a layer
-above, such as STANAG 5066 or AX.25, and this library is the part either of
-them would sit on. Operational military traffic
-is encrypted above the modem, so on those signals this recovers frames, not
-readable content. For amateur use, where encryption is not permitted anyway,
-the payload is whatever you put in.
+## What it does not do
+
+The modem is a bit pipe: audio in, bytes out, and bytes in, audio out. That
+is the whole program.
+
+- **No decryption, and no key handling of any kind.** Operational traffic on
+  this waveform is encrypted *above* the modem, so on those signals any
+  conformant receiver — this one included — recovers framing, not readable
+  content. Nothing here changes that, and nothing here attempts to.
+- **Nothing is done with what it decodes.** The bytes are handed to the
+  caller and that is the end of it. No payload interpretation, no station
+  identification, no direction finding, no logging, no traffic analysis.
+- **No link layer.** No packets, addresses, checksums or retries. Those
+  belong to a layer above, such as STANAG 5066 or AX.25, and this library is
+  the part either of them would sit on. For amateur use, where encryption is
+  not permitted anyway, the payload is whatever you put in.
+
+This is an implementation of a published modulation standard, in the same
+sense that an MP3 decoder is an implementation of a published audio standard.
+What is legal to *receive* where you live, and what licence *transmitting*
+requires, differ by country. This repository makes no claim about either, and
+both are the operator's responsibility.
 
 ## Clean-room
 
