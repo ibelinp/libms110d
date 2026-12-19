@@ -59,10 +59,12 @@ $ ms110file capture.wav
   ones that cannot transmit. With the 4.8-second interleaver a burst rides
   through fades that would wipe out several seconds of signal. That suits
   bulletins, nets and telemetry.
-- **It is a published standard, not a private protocol.** The same waveform
-  is built into military and commercial HF modems. This library has decoded
-  other people's transmitters off the air; interoperation in the other
-  direction is expected and has not been tested yet.
+- **It is a published standard, not a private protocol.** The specification
+  is public, and the same waveform is implemented by HF data equipment from
+  several vendors, so something written to it can interoperate instead of
+  talking only to itself. Receiving is checked against third-party
+  recordings; transmitting to another implementation should work and has not
+  been tested yet.
 - **You can read it.** Every table traces to a paragraph of the standard, and
   every design choice to a measurement quoted in the comment beside it.
 
@@ -130,10 +132,10 @@ it. Uncoded means exactly that: nothing to repair an error once it is made.
 
 Beyond the table:
 
-- **Real signals.** All 14 mode-labelled off-air recordings, made by third
-  parties with other people's transmitters, are identified correctly, and a
-  real off-air payload has been read end to end (3920 bytes, valid
-  end-of-message, all 144 mandated flush bits).
+- **Real signals.** All 14 mode-labelled recordings in the public off-air
+  corpus — collected and published by third parties, sharing no ancestry with
+  this code — are identified correctly, and one payload has been read end to
+  end (3920 bytes, valid end-of-message, all 144 mandated flush bits).
 - **Bit-exact against an independent implementation.** All 15 reference
   bursts decode symbol-for-symbol and byte-for-byte, and the transmitter
   reproduces them exactly in the other direction.
@@ -309,13 +311,17 @@ will see it and decline to sync.
 
 ## What it does not do
 
-The modem is a bit pipe: audio in, bytes out, and bytes in, audio out. That
-is the whole program.
+The waveform this implements is specified in a public document:
+MIL-STD-188-110D is released under Distribution A — approved for public
+release, distribution unlimited. What is here is a modem for that waveform
+and nothing else: audio in, bytes out, and bytes in, audio out. That is the
+whole program.
 
-- **No decryption, and no key handling of any kind.** Operational traffic on
-  this waveform is encrypted *above* the modem, so on those signals any
-  conformant receiver — this one included — recovers framing, not readable
-  content. Nothing here changes that, and nothing here attempts to.
+- **No decryption, and no key handling of any kind.** Where this waveform
+  carries traffic that matters, that traffic is encrypted *above* the modem,
+  so any conformant receiver — this one included — recovers framing, not
+  readable content. Nothing here changes that, and nothing here attempts
+  to.
 - **Nothing is done with what it decodes.** The bytes are handed to the
   caller and that is the end of it. No payload interpretation, no station
   identification, no direction finding, no logging, no traffic analysis.
@@ -332,7 +338,8 @@ both are the operator's responsibility.
 
 ## Clean-room
 
-Built from MIL-STD-188-110D itself (public, Distribution A), its published
+Built from MIL-STD-188-110D itself (Distribution A: approved for public
+release, distribution unlimited), its published
 check values, and measurements of off-air recordings. **No GPL implementation
 was read.** That provenance is what makes the MIT licence mean something, and
 it cannot be repaired after the fact — see [CONTRIBUTING.md](CONTRIBUTING.md),
